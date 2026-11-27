@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="InterClass.App.EditarSenha"
+             BackgroundColor="{StaticResource Background}"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20" VerticalOptions="Center">
+
+            <Button ImageSource="seta.png"
+            HorizontalOptions="Start"
+            HeightRequest="28"
+            FontSize="13"
+            CornerRadius="8"
+            Padding="2,0"
+            TextColor="{StaticResource Primary}"
+            Clicked="Botao_Voltar"/>
+
+            <HorizontalStackLayout Spacing="8"
+                           Margin="0,10,0,0"
+                           HorizontalOptions="Center">
+                <Image Source="logo.png" HeightRequest="90"/>
+            </HorizontalStackLayout>
+
+            <Label Text="Editar senha"
+                   FontSize="26"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextPrimary}"/>
+
+            <Label Text="Digite sua nova senha e confirme para salvar."
+                   FontSize="14"
+                   TextColor="{StaticResource TextSecondary}"/>
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Nova senha"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}"/>
+
+                <Entry x:Name="txtSenha"
+                       Placeholder="Digite sua nova senha"
+                       IsPassword="True"
+                       BackgroundColor="{StaticResource White}"
+                       TextColor="{StaticResource TextPrimary}"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Confirmar nova senha"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource TextPrimary}"/>
+
+                <Entry x:Name="txtConfirmarSenha"
+                       Placeholder="Digite novamente sua nova senha"
+                       IsPassword="True"
+                       BackgroundColor="{StaticResource White}"
+                       TextColor="{StaticResource TextPrimary}"/>
+            </VerticalStackLayout>
+
+            <Button Text="Salvar nova senha"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="{StaticResource White}"
+                    FontAttributes="Bold"
+                    HeightRequest="48"
+                    CornerRadius="8"
+                    Clicked="SalvarSenha"/>
+
+            <!-- MENSAGEM -->
+            <Frame IsVisible="{Binding IsErrorMessageVisible}"
+       BackgroundColor="{Binding MessageBackgroundColor}"
+       BorderColor="{Binding MessageColor}"
+       CornerRadius="10"
+       Padding="14"
+       HasShadow="False">
+
+                <Label Text="{Binding ErrorMessage}"
+           TextColor="{Binding MessageColor}"
+           FontSize="13"
+           FontAttributes="Bold"/>
+            </Frame>
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

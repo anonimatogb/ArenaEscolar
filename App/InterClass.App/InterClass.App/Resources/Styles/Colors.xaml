@@ -11,5 +11,6 @@
     <Color x:Key="TextSecondary">#64748B</Color>
     <Color x:Key="Error">#EF4444</Color>
     <Color x:Key="True">#008000</Color>
+    <Color x:Key="Azul">#0047AB</Color>
 
 </ResourceDictionary>
