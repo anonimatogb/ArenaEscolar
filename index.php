@@ -186,7 +186,8 @@ $pontosAnteriores = null;
             <?php if ($jogosDoDia === []): ?>
                 <p>Nenhum jogo cadastrado para esta data.</p>
             <?php else: ?>
-                <table>
+                 <div style="overflow-x: auto; width: 100%;">
+                <table class="tabela-ranking">
                     <thead>
                         <tr>
                             <th>Horário / Quadra</th>
@@ -234,7 +235,8 @@ $pontosAnteriores = null;
                             </tr>
                         <?php endforeach; ?>
                     </tbody>
-                </table>
+        </table>
+    </div>
             <?php endif; ?>
 
             <?php if ($idUsuario): ?>
