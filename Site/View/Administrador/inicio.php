@@ -605,7 +605,6 @@ $escape = static function ($valor): string {
     </main>
 
 <script>
-
 const campoBuscaJogos = document.getElementById('buscarJogos');
 const listaJogos = document.getElementById('listaJogos');
 const contadorJogos = document.getElementById('contadorJogos');
@@ -614,12 +613,10 @@ const paginacaoJogos = document.getElementById('paginacaoJogos');
 
 if (campoBuscaJogos && listaJogos && paginacaoJogos) {
 
-    const jogos = Array.from(
-        listaJogos.querySelectorAll('[data-jogo-item]')
-    );
+    // Seleciona de forma estrita apenas os direct-children ou elementos com o atributo
+    const jogos = Array.from(listaJogos.querySelectorAll(':scope > [data-jogo-item]'));
 
-    const jogosPorPagina = 10;
-
+    const jogosPorPagina = 10; // Garantido exatamente 10 por página
     let paginaAtual = 1;
     let jogosFiltrados = [...jogos];
 
@@ -631,51 +628,41 @@ if (campoBuscaJogos && listaJogos && paginacaoJogos) {
     }
 
     function pesquisarJogos() {
-
-        const pesquisa = normalizarTexto(
-            campoBuscaJogos.value.trim()
-        );
+        const pesquisa = normalizarTexto(campoBuscaJogos.value.trim());
 
         jogosFiltrados = jogos.filter(jogo => {
             return normalizarTexto(jogo.textContent).includes(pesquisa);
         });
 
         paginaAtual = 1;
-
         atualizarListagem();
     }
 
     function atualizarListagem() {
-
         const totalJogos = jogosFiltrados.length;
-
-        const totalPaginas = Math.ceil(totalJogos / jogosPorPagina);
+        const totalPaginas = Math.ceil(totalJogos / jogosPorPagina) || 1;
 
         if (paginaAtual > totalPaginas) {
-            paginaAtual = Math.max(1, totalPaginas);
+            paginaAtual = totalPaginas;
         }
 
         const inicio = (paginaAtual - 1) * jogosPorPagina;
         const fim = inicio + jogosPorPagina;
 
-        const jogosVisiveis = jogosFiltrados.slice(inicio, fim);
-
-        // Esconde todos os jogos
+        // Esconde absolutamente todos os jogos primeiro
         jogos.forEach(jogo => {
-            jogo.hidden = true;
+            jogo.style.display = 'none';
         });
 
-        // Mostra somente os jogos da página atual
+        // Mostra apenas os da página atual usando style.display para garantir que sobrepõe regras de CSS
+        const jogosVisiveis = jogosFiltrados.slice(inicio, fim);
         jogosVisiveis.forEach(jogo => {
-            jogo.hidden = false;
+            jogo.style.display = 'block';
         });
 
         // Atualiza contador
         if (contadorJogos) {
-            contadorJogos.textContent =
-                totalJogos + (totalJogos === 1
-                    ? ' jogo encontrado'
-                    : ' jogos encontrados');
+            contadorJogos.textContent = totalJogos + (totalJogos === 1 ? ' jogo encontrado' : ' jogos encontrados');
         }
 
         // Mensagem quando não há resultados
@@ -683,79 +670,101 @@ if (campoBuscaJogos && listaJogos && paginacaoJogos) {
             mensagemSemResultados.hidden = totalJogos !== 0;
         }
 
-        // Atualiza os números das páginas
         criarBotoesPaginacao(totalPaginas);
     }
 
     function criarBotoesPaginacao(totalPaginas) {
+    paginacaoJogos.innerHTML = '';
 
-        paginacaoJogos.innerHTML = '';
-
-        if (totalPaginas <= 1) {
-            return;
-        }
-
-        // Botão anterior
-        const anterior = document.createElement('button');
-
-        anterior.textContent = '‹';
-        anterior.type = 'button';
-        anterior.disabled = paginaAtual === 1;
-        anterior.classList.add('pagina-botao');
-
-        anterior.addEventListener('click', () => {
-            mudarPagina(paginaAtual - 1);
-        });
-
-        paginacaoJogos.appendChild(anterior);
-
-        // Números das páginas
-        for (let numero = 1; numero <= totalPaginas; numero++) {
-
-            const botao = document.createElement('button');
-
-            botao.textContent = numero;
-            botao.type = 'button';
-            botao.classList.add('pagina-botao');
-
-            if (numero === paginaAtual) {
-                botao.classList.add('pagina-ativa');
-            }
-
-            botao.addEventListener('click', () => {
-                mudarPagina(numero);
-            });
-
-            paginacaoJogos.appendChild(botao);
-        }
-
-        // Botão próximo
-        const proximo = document.createElement('button');
-
-        proximo.textContent = '›';
-        proximo.type = 'button';
-        proximo.disabled = paginaAtual === totalPaginas;
-        proximo.classList.add('pagina-botao');
-
-        proximo.addEventListener('click', () => {
-            mudarPagina(paginaAtual + 1);
-        });
-
-        paginacaoJogos.appendChild(proximo);
+    if (totalPaginas <= 1) {
+        return;
     }
 
-    function mudarPagina(numero) {
+    // Botão Anterior (‹)
+    const anterior = document.createElement('button');
+    anterior.textContent = '‹';
+    anterior.type = 'button';
+    anterior.disabled = paginaAtual === 1;
+    anterior.classList.add('pagina-botao');
+    anterior.addEventListener('click', () => mudarPagina(paginaAtual - 1));
+    paginacaoJogos.appendChild(anterior);
 
-        const totalPaginas = Math.ceil(
-            jogosFiltrados.length / jogosPorPagina
-        );
+    // Função auxiliar para criar botões de número ou reticências
+    const criarBotaoPagina = (numero) => {
+        const botao = document.createElement('button');
+        botao.textContent = numero;
+        botao.type = 'button';
+        botao.classList.add('pagina-botao');
+
+        if (numero === paginaAtual) {
+            botao.classList.add('pagina-ativa');
+        }
+
+        botao.addEventListener('click', () => mudarPagina(numero));
+        paginacaoJogos.appendChild(botao);
+    };
+
+    const criarReticencias = () => {
+        const span = document.createElement('span');
+        span.textContent = '...';
+        span.style.cssText = 'padding: 0 8px; color: #777; display: flex; align-items: center;';
+        paginacaoJogos.appendChild(span);
+    };
+
+    // Lógica para exibir de forma resumida quando há muitas páginas
+    const delta = 2; // Quantas páginas mostrar antes e depois da atual
+    const left = paginaAtual - delta;
+    const right = paginaAtual + delta;
+
+    let range = [];
+    let rangeWithDots = [];
+    let l;
+
+    for (let i = 1; i <= totalPaginas; i++) {
+        if (i === 1 || i === totalPaginas || (i >= left && i <= right)) {
+            range.push(i);
+        }
+    }
+
+    for (let i of range) {
+        if (l) {
+            if (i - l === 2) {
+                rangeWithDots.push(l + 1);
+            } else if (i - l !== 1) {
+                rangeWithDots.push('...');
+            }
+        }
+        rangeWithDots.push(i);
+        l = i;
+    }
+
+    // Cria os botões com base no array compactado
+    rangeWithDots.forEach(item => {
+        if (item === '...') {
+            criarReticencias();
+        } else {
+            criarBotaoPagina(item);
+        }
+    });
+
+    // Botão Próximo (›)
+    const proximo = document.createElement('button');
+    proximo.textContent = '›';
+    proximo.type = 'button';
+    proximo.disabled = paginaAtual === totalPaginas;
+    proximo.classList.add('pagina-botao');
+    proximo.addEventListener('click', () => mudarPagina(paginaAtual + 1));
+    paginacaoJogos.appendChild(proximo);
+}
+
+    function mudarPagina(numero) {
+        const totalPaginas = Math.ceil(jogosFiltrados.length / jogosPorPagina);
 
         if (numero < 1 || numero > totalPaginas) {
             return;
         }
 
         paginaAtual = numero;
-
         atualizarListagem();
 
         listaJogos.scrollIntoView({
@@ -766,11 +775,10 @@ if (campoBuscaJogos && listaJogos && paginacaoJogos) {
 
     campoBuscaJogos.addEventListener('input', pesquisarJogos);
 
+    // Executa a contagem e exibição inicial de forma forçada
     atualizarListagem();
 }
-
 </script>
-
 </body>
 
 </html>
