@@ -258,7 +258,8 @@ $pontosAnteriores = null;
             <?php if ($ranking === []): ?>
                 <p>Nenhuma sala cadastrada.</p>
             <?php else: ?>
-                <table>
+            <div style="overflow-x: auto; width: 100%;">
+                <table class="tabela-ranking">
                     <thead>
                         <tr>
                             <th>Posição</th>
@@ -281,9 +282,10 @@ $pontosAnteriores = null;
                                 <td><?= $pontos ?></td>
                             </tr>
                         <?php endforeach; ?>
-                    </tbody>
-                </table>
-            <?php endif; ?>
+                   </tbody>
+        </table>
+    </div>
+<?php endif; ?>
 
         </section>
 

@@ -299,20 +299,20 @@
     flex: 1;
     min-width: 220px;
     padding: 13px 16px;
-    border: 1px solid #383838;
-    border-radius: 10px;
-    background: #202020;
-    color: #fff;
+    border: 1px solid #d5d5d5;
+    border-radius: 9px;
     font-size: 14px;
-    outline: none;
+    background: #fff;      /* Fundo branco */
+    color: #252525 !important; /* Texto escuro e visível */
+    transition: 0.2s;
+}
+
+.jogos-toolbar input::placeholder {
+    color: #888; /* Cor cinzenta para o texto de placeholder */
 }
 
 .jogos-toolbar input:focus {
     border-color: #e32620;
-}
-
-.jogos-toolbar input::placeholder {
-    color: #999;
 }
 
 #contadorJogos {
