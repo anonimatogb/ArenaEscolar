@@ -344,14 +344,14 @@ class JogoModel
             throw $e;
         }
     }
-public function finalizar(int $idJogo): array
-{
-    $this->pdo->beginTransaction();
+    public function finalizar(int $idJogo): array
+    {
+        $this->pdo->beginTransaction();
 
-    try {
-        // Busca o jogo, a modalidade e as salas dos times
-        $jogoStmt = $this->pdo->prepare(
-            'SELECT
+        try {
+            // Busca o jogo, a modalidade e as salas dos times
+            $jogoStmt = $this->pdo->prepare(
+                'SELECT
                 j.id_timeA,
                 j.id_timeB,
                 j.status,
@@ -366,134 +366,143 @@ public function finalizar(int $idJogo): array
             INNER JOIN time tB ON tB.id = j.id_timeB
             WHERE j.id = :id
             FOR UPDATE'
-        );
+            );
 
-        $jogoStmt->execute(['id' => $idJogo]);
-        $jogo = $jogoStmt->fetch(PDO::FETCH_ASSOC);
+            $jogoStmt->execute(['id' => $idJogo]);
+            $jogo = $jogoStmt->fetch(PDO::FETCH_ASSOC);
 
-        if (!$jogo) {
-            throw new DomainException('Jogo não encontrado.');
-        }
+            if (!$jogo) {
+                throw new DomainException('Jogo não encontrado.');
+            }
 
-        if ($jogo['status'] === 'finalizado') {
-            throw new DomainException('Este jogo já foi finalizado.');
-        }
+            if ($jogo['status'] === 'finalizado') {
+                throw new DomainException('Este jogo já foi finalizado.');
+            }
 
-        // Busca o placar atual
-        $placarStmt = $this->pdo->prepare(
-            'SELECT gols_pts_a, gols_pts_b
-             FROM placar
-             WHERE id_jogo = :id_jogo
-             FOR UPDATE'
-        );
 
-        $placarStmt->execute(['id_jogo' => $idJogo]);
-        $placar = $placarStmt->fetch(PDO::FETCH_ASSOC);
+            // Busca o placar atual ou cria um placar zerado
+            $placarStmt = $this->pdo->prepare(
+                'INSERT INTO placar
+        (id_jogo, gols_pts_a, gols_pts_b, pontos_sala_a, pontos_sala_b)
+     VALUES
+        (:id_jogo, 0, 0, 0, 0)
+     ON DUPLICATE KEY UPDATE id_jogo = VALUES(id_jogo)'
+            );
 
-        if (!$placar) {
-            throw new DomainException('O placar deste jogo não foi encontrado.');
-        }
+            $placarStmt->execute(['id_jogo' => $idJogo]);
 
-        $placarA = (int) $placar['gols_pts_a'];
-        $placarB = (int) $placar['gols_pts_b'];
+            $placarStmt = $this->pdo->prepare(
+                'SELECT gols_pts_a, gols_pts_b
+     FROM placar
+     WHERE id_jogo = :id_jogo
+     FOR UPDATE'
+            );
 
-        // Define os pontos e o vencedor
-        $pontosA = 0;
-        $pontosB = 0;
-        $vencedor = null;
+            $placarStmt->execute(['id_jogo' => $idJogo]);
+            $placar = $placarStmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($placarA > $placarB) {
+            if (!$placar) {
+                throw new DomainException('Não foi possível obter o placar.');
+            }
 
-            $pontosA = (int) $jogo['pts_vitoria'];
-            $pontosB = (int) $jogo['pts_derrota'];
 
-            $vencedor = (int) $jogo['id_timeA'];
+            $placarA = (int) $placar['gols_pts_a'];
+            $placarB = (int) $placar['gols_pts_b'];
 
-        } elseif ($placarB > $placarA) {
+            // Define os pontos e o vencedor
+            $pontosA = 0;
+            $pontosB = 0;
+            $vencedor = null;
 
-            $pontosA = (int) $jogo['pts_derrota'];
-            $pontosB = (int) $jogo['pts_vitoria'];
+            if ($placarA > $placarB) {
 
-            $vencedor = (int) $jogo['id_timeB'];
+                $pontosA = (int) $jogo['pts_vitoria'];
+                $pontosB = (int) $jogo['pts_derrota'];
 
-        } else {
+                $vencedor = (int) $jogo['id_timeA'];
+            } elseif ($placarB > $placarA) {
 
-            // Empate
-            $pontosA = (int) $jogo['pts_empate'];
-            $pontosB = (int) $jogo['pts_empate'];
-        }
+                $pontosA = (int) $jogo['pts_derrota'];
+                $pontosB = (int) $jogo['pts_vitoria'];
 
-        // Atualiza os pontos registrados no placar
-        $atualizarPlacar = $this->pdo->prepare(
-            'UPDATE placar
+                $vencedor = (int) $jogo['id_timeB'];
+            } else {
+
+                // Empate
+                $pontosA = (int) $jogo['pts_empate'];
+                $pontosB = (int) $jogo['pts_empate'];
+            }
+
+            // Atualiza os pontos registrados no placar
+            $atualizarPlacar = $this->pdo->prepare(
+                'UPDATE placar
              SET pontos_sala_a = :pontos_a,
                  pontos_sala_b = :pontos_b
              WHERE id_jogo = :id_jogo'
-        );
+            );
 
-        $atualizarPlacar->execute([
-            'pontos_a' => $pontosA,
-            'pontos_b' => $pontosB,
-            'id_jogo' => $idJogo
-        ]);
+            $atualizarPlacar->execute([
+                'pontos_a' => $pontosA,
+                'pontos_b' => $pontosB,
+                'id_jogo' => $idJogo
+            ]);
 
-        // Adiciona os pontos à sala do time A
-        $atualizarSalaA = $this->pdo->prepare(
-            'UPDATE sala
+            // Adiciona os pontos à sala do time A
+            $atualizarSalaA = $this->pdo->prepare(
+                'UPDATE sala
              SET pontos = pontos + :pontos
              WHERE id = :id_sala'
-        );
+            );
 
-        $atualizarSalaA->execute([
-            'pontos' => $pontosA,
-            'id_sala' => $jogo['id_sala_a']
-        ]);
+            $atualizarSalaA->execute([
+                'pontos' => $pontosA,
+                'id_sala' => $jogo['id_sala_a']
+            ]);
 
-        // Adiciona os pontos à sala do time B
-        $atualizarSalaB = $this->pdo->prepare(
-            'UPDATE sala
+            // Adiciona os pontos à sala do time B
+            $atualizarSalaB = $this->pdo->prepare(
+                'UPDATE sala
              SET pontos = pontos + :pontos
              WHERE id = :id_sala'
-        );
+            );
 
-        $atualizarSalaB->execute([
-            'pontos' => $pontosB,
-            'id_sala' => $jogo['id_sala_b']
-        ]);
+            $atualizarSalaB->execute([
+                'pontos' => $pontosB,
+                'id_sala' => $jogo['id_sala_b']
+            ]);
 
-        // Registra o vencedor e finaliza o jogo
-        $finalizarJogo = $this->pdo->prepare(
-            'UPDATE jogo
+            // Registra o vencedor e finaliza o jogo
+            $finalizarJogo = $this->pdo->prepare(
+                'UPDATE jogo
              SET status = :status,
                  id_time_vencedor = :vencedor
              WHERE id = :id_jogo'
-        );
+            );
 
-        $finalizarJogo->execute([
-            'status' => 'finalizado',
-            'vencedor' => $vencedor,
-            'id_jogo' => $idJogo
-        ]);
+            $finalizarJogo->execute([
+                'status' => 'finalizado',
+                'vencedor' => $vencedor,
+                'id_jogo' => $idJogo
+            ]);
 
-        $this->pdo->commit();
+            $this->pdo->commit();
 
-        return [
-            'gols_pts_a' => $placarA,
-            'gols_pts_b' => $placarB,
-            'pontos_sala_a' => $pontosA,
-            'pontos_sala_b' => $pontosB,
-            'vencedor' => $vencedor
-        ];
+            return [
+                'gols_pts_a' => $placarA,
+                'gols_pts_b' => $placarB,
+                'pontos_sala_a' => $pontosA,
+                'pontos_sala_b' => $pontosB,
+                'vencedor' => $vencedor
+            ];
+        } catch (Throwable $e) {
 
-    } catch (Throwable $e) {
+            if ($this->pdo->inTransaction()) {
+                $this->pdo->rollBack();
+            }
 
-        if ($this->pdo->inTransaction()) {
-            $this->pdo->rollBack();
+            throw $e;
         }
-
-        throw $e;
     }
-}
     public function listar(?string $dia = null): array
     {
         $sql = $this->consultaJogos();
