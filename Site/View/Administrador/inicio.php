@@ -439,46 +439,143 @@ $escape = static function ($valor): string {
                     </form>
                 <?php endif; ?>
 
-                <h2>Jogos e lançamento de placares</h2>
-                <?php if ($jogos === []): ?>
-                    <p>Nenhum jogo cadastrado.</p>
-                <?php else: ?>
-                    <?php foreach ($jogos as $jogo): ?>
-                        <article style="flex-wrap: wrap;" class="dashboard-game">
-                            <p>
-                                <strong><?= $escape($jogo['modalidade']) ?> (<?= $escape($jogo['genero']) ?>)</strong>
-                                — <?= $escape(date('d/m/Y', strtotime($jogo['dia']))) ?>
-                                <?= $jogo['horario'] ? $escape(substr($jogo['horario'], 0, 5)) : '' ?>
-                                — <?= $escape($jogo['quadra']) ?>
-                                — <?= $escape($jogo['status']) ?>
-                            </p>
-                            <?php if ($jogo['status'] === 'finalizado'): ?>
-                                <p>Placar final: <?= (int) $jogo['gols_pts_a'] ?> x <?= (int) $jogo['gols_pts_b'] ?></p>
-                            <?php endif; ?>
-                            <div class="dashboard-game-actions">
-                                <?php if ($jogo['status'] !== 'finalizado'):  ?>
-                                    <form class="dashboard-open-score" action="placar.php" method="GET">
-                                        <input type="hidden" name="id_jogo" value="<?= (int) $jogo['id'] ?>">
-                                        <button type="submit">Alterar placar</button>
-                                    </form>
-                                    <form
-                                        class="dashboard-delete-game"
-                                        action="inicio.php#jogos"
-                                        method="POST"
-                                        onsubmit="return confirm('Deseja realmente excluir este confronto e seu placar?')">
-                                        <input type="hidden" name="acao" value="excluir_jogo">
-                                        <input type="hidden" name="id_jogo" value="<?= (int) $jogo['id'] ?>">
-                                        <input type="hidden" name="csrf_token" value="<?= $escape($_SESSION['csrf_excluir_jogo']) ?>">
-                                        <button class="dashboard-danger-button" type="submit">Excluir confronto</button>
-                                    </form>
-                                <?php endif; ?>
+                
+<h2>Jogos e lançamento de placares</h2>
 
-                            </div>
-                        </article>
-                    <?php endforeach; ?>
-                <?php endif; ?>
-            </section>
-        </div>
+<div class="jogos-toolbar">
+    <input
+        type="search"
+        id="buscarJogos"
+        placeholder="Pesquisar por sala, modalidade, data ou quadra..."
+        autocomplete="off"
+        aria-label="Pesquisar jogos">
+
+    <span id="contadorJogos"></span>
+</div>
+
+<?php if ($jogos === []): ?>
+    <p>Nenhum jogo cadastrado.</p>
+<?php else: ?>
+
+    <div class="jogos-lista" id="listaJogos">
+
+        <?php foreach ($jogos as $jogo): ?>
+
+            <details class="dashboard-game jogo-accordion" data-jogo-item>
+
+                <summary class="jogo-resumo">
+
+                    <div class="jogo-confronto">
+                        <strong>
+                            <?= $escape($jogo['sala_a']) ?>
+                            <span class="jogo-vs">X</span>
+                            <?= $escape($jogo['sala_b']) ?>
+                        </strong>
+
+                        <span class="jogo-modalidade">
+                            <?= $escape($jogo['modalidade']) ?>
+                            (<?= $escape($jogo['genero']) ?>)
+                        </span>
+
+                        <span class="jogo-informacoes">
+                            <?= $escape(date('d/m/Y', strtotime($jogo['dia']))) ?>
+                        </span>
+                    </div>
+
+                    <div class="jogo-resumo-direita">
+                        <span class="jogo-status <?= $jogo['status'] === 'finalizado' ? 'status-finalizado' : 'status-agendado' ?>">
+                            <?= $jogo['status'] === 'finalizado' ? 'Finalizado' : 'Agendado' ?>
+                        </span>
+
+                        
+                    </div>
+
+                </summary>
+
+                <div class="jogo-conteudo">
+
+                    <p>
+                        <strong>Modalidade:</strong>
+                        <?= $escape($jogo['modalidade']) ?>
+                        (<?= $escape($jogo['genero']) ?>)
+                    </p>
+
+                    <p>
+                        <strong>Confronto:</strong>
+                        <?= $escape($jogo['sala_a']) ?>
+                        x
+                        <?= $escape($jogo['sala_b']) ?>
+                    </p>
+
+                    <p>
+                        <strong>Data:</strong>
+                        <?= $escape(date('d/m/Y', strtotime($jogo['dia']))) ?>
+                    </p>
+
+                    <p>
+                        <strong>Horário:</strong>
+                        <?= $jogo['horario'] ? $escape(substr($jogo['horario'], 0, 5)) : 'Não definido' ?>
+                    </p>
+
+                    <p>
+                        <strong>Quadra:</strong>
+                        <?= $escape($jogo['quadra']) ?>
+                    </p>
+
+                    <?php if ($jogo['status'] === 'finalizado'): ?>
+                        <div class="jogo-placar-final">
+                            <strong>Placar final</strong>
+                            <span>
+                                <?= (int) $jogo['gols_pts_a'] ?>
+                                x
+                                <?= (int) $jogo['gols_pts_b'] ?>
+                            </span>
+                        </div>
+                    <?php endif; ?>
+
+                    <div class="dashboard-game-actions">
+
+                        <?php if ($jogo['status'] !== 'finalizado'): ?>
+
+                            <form class="dashboard-open-score" action="placar.php" method="GET">
+                                <input type="hidden" name="id_jogo" value="<?= (int) $jogo['id'] ?>">
+                                <button type="submit">Alterar placar</button>
+                            </form>
+
+                            <form
+                                class="dashboard-delete-game"
+                                action="inicio.php#jogos"
+                                method="POST"
+                                onsubmit="return confirm('Deseja realmente excluir este confronto e seu placar?')">
+
+                                <input type="hidden" name="acao" value="excluir_jogo">
+                                <input type="hidden" name="id_jogo" value="<?= (int) $jogo['id'] ?>">
+                                <input type="hidden" name="csrf_token" value="<?= $escape($_SESSION['csrf_excluir_jogo']) ?>">
+
+                                <button class="dashboard-danger-button" type="submit">
+                                    Excluir confronto
+                                </button>
+                            </form>
+
+                        <?php endif; ?>
+
+                    </div>
+
+                </div>
+
+            </details>
+
+        <?php endforeach; ?>
+
+    </div>
+
+    <p id="nenhumJogoEncontrado" hidden>
+        Nenhum jogo encontrado para essa pesquisa.
+    </p>
+    <div id="paginacaoJogos" class="paginacao-jogos"></div>
+
+<?php endif; ?>
+
 
         <section style="margin-top: 24px;" class="dashboard-card dashboard-danger-zone" id="reiniciar-ano">
             <h2><strong style="color:red">Reiniciar ano letivo</strong></h2>
@@ -507,7 +604,172 @@ $escape = static function ($valor): string {
 
     </main>
 
+<script>
 
+const campoBuscaJogos = document.getElementById('buscarJogos');
+const listaJogos = document.getElementById('listaJogos');
+const contadorJogos = document.getElementById('contadorJogos');
+const mensagemSemResultados = document.getElementById('nenhumJogoEncontrado');
+const paginacaoJogos = document.getElementById('paginacaoJogos');
+
+if (campoBuscaJogos && listaJogos && paginacaoJogos) {
+
+    const jogos = Array.from(
+        listaJogos.querySelectorAll('[data-jogo-item]')
+    );
+
+    const jogosPorPagina = 10;
+
+    let paginaAtual = 1;
+    let jogosFiltrados = [...jogos];
+
+    function normalizarTexto(texto) {
+        return texto
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function pesquisarJogos() {
+
+        const pesquisa = normalizarTexto(
+            campoBuscaJogos.value.trim()
+        );
+
+        jogosFiltrados = jogos.filter(jogo => {
+            return normalizarTexto(jogo.textContent).includes(pesquisa);
+        });
+
+        paginaAtual = 1;
+
+        atualizarListagem();
+    }
+
+    function atualizarListagem() {
+
+        const totalJogos = jogosFiltrados.length;
+
+        const totalPaginas = Math.ceil(totalJogos / jogosPorPagina);
+
+        if (paginaAtual > totalPaginas) {
+            paginaAtual = Math.max(1, totalPaginas);
+        }
+
+        const inicio = (paginaAtual - 1) * jogosPorPagina;
+        const fim = inicio + jogosPorPagina;
+
+        const jogosVisiveis = jogosFiltrados.slice(inicio, fim);
+
+        // Esconde todos os jogos
+        jogos.forEach(jogo => {
+            jogo.hidden = true;
+        });
+
+        // Mostra somente os jogos da página atual
+        jogosVisiveis.forEach(jogo => {
+            jogo.hidden = false;
+        });
+
+        // Atualiza contador
+        if (contadorJogos) {
+            contadorJogos.textContent =
+                totalJogos + (totalJogos === 1
+                    ? ' jogo encontrado'
+                    : ' jogos encontrados');
+        }
+
+        // Mensagem quando não há resultados
+        if (mensagemSemResultados) {
+            mensagemSemResultados.hidden = totalJogos !== 0;
+        }
+
+        // Atualiza os números das páginas
+        criarBotoesPaginacao(totalPaginas);
+    }
+
+    function criarBotoesPaginacao(totalPaginas) {
+
+        paginacaoJogos.innerHTML = '';
+
+        if (totalPaginas <= 1) {
+            return;
+        }
+
+        // Botão anterior
+        const anterior = document.createElement('button');
+
+        anterior.textContent = '‹';
+        anterior.type = 'button';
+        anterior.disabled = paginaAtual === 1;
+        anterior.classList.add('pagina-botao');
+
+        anterior.addEventListener('click', () => {
+            mudarPagina(paginaAtual - 1);
+        });
+
+        paginacaoJogos.appendChild(anterior);
+
+        // Números das páginas
+        for (let numero = 1; numero <= totalPaginas; numero++) {
+
+            const botao = document.createElement('button');
+
+            botao.textContent = numero;
+            botao.type = 'button';
+            botao.classList.add('pagina-botao');
+
+            if (numero === paginaAtual) {
+                botao.classList.add('pagina-ativa');
+            }
+
+            botao.addEventListener('click', () => {
+                mudarPagina(numero);
+            });
+
+            paginacaoJogos.appendChild(botao);
+        }
+
+        // Botão próximo
+        const proximo = document.createElement('button');
+
+        proximo.textContent = '›';
+        proximo.type = 'button';
+        proximo.disabled = paginaAtual === totalPaginas;
+        proximo.classList.add('pagina-botao');
+
+        proximo.addEventListener('click', () => {
+            mudarPagina(paginaAtual + 1);
+        });
+
+        paginacaoJogos.appendChild(proximo);
+    }
+
+    function mudarPagina(numero) {
+
+        const totalPaginas = Math.ceil(
+            jogosFiltrados.length / jogosPorPagina
+        );
+
+        if (numero < 1 || numero > totalPaginas) {
+            return;
+        }
+
+        paginaAtual = numero;
+
+        atualizarListagem();
+
+        listaJogos.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    }
+
+    campoBuscaJogos.addEventListener('input', pesquisarJogos);
+
+    atualizarListagem();
+}
+
+</script>
 
 </body>
 

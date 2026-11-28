@@ -98,6 +98,18 @@ class JogoModel
                 'horario' => $horario,
                 'quadra' => $quadra,
             ]);
+            $idJogo = (int) $this->pdo->lastInsertId();
+
+            $placar = $this->pdo->prepare(
+                'INSERT INTO placar
+        (id_jogo, gols_pts_a, gols_pts_b, pontos_sala_a, pontos_sala_b)
+     VALUES
+        (:id_jogo, 0, 0, 0, 0)'
+            );
+
+            $placar->execute([
+                'id_jogo' => $idJogo
+            ]);
 
             $this->pdo->commit();
             return true;

@@ -282,4 +282,240 @@
     .dashboard-card-wide {
         grid-column: auto;
     }
+
+}
+
+/* BARRA DE PESQUISA DOS JOGOS */
+
+.jogos-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.jogos-toolbar input {
+    flex: 1;
+    min-width: 220px;
+    padding: 13px 16px;
+    border: 1px solid #383838;
+    border-radius: 10px;
+    background: #202020;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+}
+
+.jogos-toolbar input:focus {
+    border-color: #e32620;
+}
+
+.jogos-toolbar input::placeholder {
+    color: #999;
+}
+
+#contadorJogos {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* LISTA DE JOGOS */
+
+.jogos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.jogo-accordion {
+    display: block;
+    border: 1px solid #383838;
+    border-radius: 12px;
+    background: #202020;
+    overflow: hidden;
+}
+
+.jogo-resumo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 20px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.jogo-resumo::-webkit-details-marker {
+    display: none;
+}
+
+.jogo-resumo:hover {
+    background: #292929;
+}
+
+.jogo-confronto {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.jogo-confronto strong {
+    color: #fff;
+    font-size: 16px;
+}
+
+.jogo-vs {
+    color: #e32620;
+    margin: 0 7px;
+}
+
+.jogo-modalidade {
+    color: #ccc;
+    font-size: 13px;
+}
+
+.jogo-informacoes {
+    color: #999;
+    font-size: 12px;
+}
+
+.jogo-resumo-direita {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.jogo-status {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.status-agendado {
+    background: #353535;
+    color: #ddd;
+}
+
+.status-finalizado {
+    background: #173c27;
+    color: #75d99a;
+}
+
+.jogo-expandir {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.jogo-accordion[open] .jogo-expandir {
+    color: #e32620;
+}
+
+.jogo-conteudo {
+    padding: 18px 20px;
+    border-top: 1px solid #383838;
+}
+
+.jogo-conteudo p {
+    margin: 0 0 10px;
+    color: #ccc;
+    font-size: 14px;
+}
+
+.jogo-conteudo p strong {
+    color: #fff;
+}
+
+.jogo-placar-final {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 250px;
+    margin: 18px 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: #292929;
+}
+
+.jogo-placar-final strong {
+    color: #ccc;
+    font-size: 13px;
+}
+
+.jogo-placar-final span {
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+#nenhumJogoEncontrado {
+    color: #aaa;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    .jogo-resumo {
+        padding: 14px;
+        align-items: flex-start;
+    }
+
+    .jogo-resumo-direita {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+    }
+
+    .jogo-confronto strong {
+        font-size: 14px;
+    }
+
+    .jogo-informacoes {
+        line-height: 1.5;
+    }
+}
+
+
+/* PAGINAÇÃO DOS JOGOS */
+
+.paginacao-jogos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 25px 0;
+}
+
+.pagina-botao {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid #383838;
+    border-radius: 8px;
+    background: #202020;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.pagina-botao:hover:not(:disabled) {
+    border-color: #e32620;
+    color: #e32620;
+}
+
+.pagina-botao.pagina-ativa {
+    background: #e32620;
+    border-color: #e32620;
+    color: #fff;
+    font-weight: bold;
+}
+
+.pagina-botao:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
 }
