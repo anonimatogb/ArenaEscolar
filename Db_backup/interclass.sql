@@ -43,9 +43,7 @@ CREATE TABLE `jogo` (
 -- Despejando dados para a tabela `jogo`
 --
 
-INSERT INTO `jogo` (`id`, `id_modalidade`, `id_timeA`, `id_timeB`, `dia`, `horario`, `quadra`, `status`, `id_time_vencedor`) VALUES
-(1, 1, 3, 4, '2026-11-25', '11:11:00', 'Campo', 'agendado', NULL);
-
+INSERT INTO `jogo` (`id`, `id_modalidade`, `id_timeA`, `id_timeB`, `dia`, `horario`, `quadra`, `status`, `id_time_vencedor`) 
 -- --------------------------------------------------------
 
 --
@@ -134,7 +132,12 @@ INSERT INTO `time` (`id`, `id_sala`, `id_modalidade`) VALUES
 (2, 4, 2),
 (3, 5, 1),
 (6, 5, 2),
-(5, 5, 3);
+(5, 5, 3),
+(7, 3, 1),
+(8, 3, 2),
+(9, 3, 3);
+
+UPDATE `sala` SET `qtdtimes` = 3 WHERE `id` = 3;
 
 -- --------------------------------------------------------
 
@@ -154,15 +157,15 @@ CREATE TABLE `time_jogador` (
 -- Estrutura para tabela `usuario`
 --
 
-CREATE TABLE `usuario` (
-  `id` int(11) NOT NULL,
-  `nome` varchar(150) NOT NULL,
-  `rm` varchar(30) DEFAULT NULL,
-  `senha` varchar(255) DEFAULT NULL,
-  `tipo` enum('admin','representante','aluno') NOT NULL DEFAULT 'aluno',
-  `id_sala` int(11) NOT NULL,
-  `genero` varchar(20) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  CREATE TABLE `usuario` (
+    `id` int(11) NOT NULL,
+    `nome` varchar(150) NOT NULL,
+    `rm` varchar(30) DEFAULT NULL,
+    `senha` varchar(255) DEFAULT NULL,
+    `tipo` enum('admin','representante','aluno') NOT NULL DEFAULT 'aluno',
+    `id_sala` int(11) NOT NULL,
+    `genero` varchar(20) DEFAULT NULL
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Despejando dados para a tabela `usuario`
@@ -204,6 +207,26 @@ INSERT INTO `usuario` (`id`, `nome`, `rm`, `senha`, `tipo`, `id_sala`, `genero`)
 (48, 'Larissa', '781248', NULL, 'aluno', 4, 'feminino'),
 (49, 'Lorena', '3553', NULL, 'aluno', 4, 'feminino'),
 (51, 'banana', '334', NULL, 'aluno', 4, 'feminino');
+(52, 'André', '2001', NULL, 'aluno', 3, 'masculino'),
+(53, 'Bernardo', '2002', NULL, 'aluno', 3, 'masculino'),
+(54, 'Caio', '2003', NULL, 'aluno', 3, 'masculino'),
+(55, 'Daniel', '2004', NULL, 'aluno', 3, 'masculino'),
+(56, 'Eduardo', '2005', NULL, 'aluno', 3, 'masculino'),
+(57, 'Gabriel', '2006', NULL, 'aluno', 3, 'masculino'),
+(58, 'Heitor', '2007', NULL, 'aluno', 3, 'masculino'),
+(59, 'Igor', '2008', NULL, 'aluno', 3, 'masculino'),
+(60, 'Leonardo', '2009', NULL, 'aluno', 3, 'masculino'),
+(61, 'Nicolas', '2010', NULL, 'aluno', 3, 'masculino'),
+(62, 'Alice', '2011', NULL, 'aluno', 3, 'feminino'),
+(63, 'Bianca', '2012', NULL, 'aluno', 3, 'feminino'),
+(64, 'Clara', '2013', NULL, 'aluno', 3, 'feminino'),
+(65, 'Eduarda', '2014', NULL, 'aluno', 3, 'feminino'),
+(66, 'Gabriela', '2015', NULL, 'aluno', 3, 'feminino'),
+(67, 'Isabela', '2016', NULL, 'aluno', 3, 'feminino'),
+(68, 'Letícia', '2017', NULL, 'aluno', 3, 'feminino'),
+(69, 'Manuela', '2018', NULL, 'aluno', 3, 'feminino'),
+(70, 'Nicole', '2019', NULL, 'aluno', 3, 'feminino'),
+(71, 'Sofia', '2020', NULL, 'aluno', 3, 'feminino');
 
 --
 -- Índices para tabelas despejadas
@@ -236,9 +259,9 @@ ALTER TABLE `placar`
 --
 -- Índices de tabela `sala`
 --
-ALTER TABLE `sala`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `uk_sala_nome` (`nome`);
+  ALTER TABLE `sala`
+    ADD PRIMARY KEY (`id`),
+    ADD UNIQUE KEY `uk_sala_nome` (`nome`);
 
 --
 -- Índices de tabela `time`
@@ -259,10 +282,10 @@ ALTER TABLE `time_jogador`
 --
 -- Índices de tabela `usuario`
 --
-ALTER TABLE `usuario`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `uk_usuario_rm` (`rm`),
-  ADD KEY `fk_usuario_sala` (`id_sala`);
+  ALTER TABLE `usuario`
+    ADD PRIMARY KEY (`id`),
+    ADD UNIQUE KEY `uk_usuario_rm` (`rm`),
+    ADD KEY `fk_usuario_sala` (`id_sala`);
 
 --
 -- AUTO_INCREMENT para tabelas despejadas
@@ -296,7 +319,7 @@ ALTER TABLE `sala`
 -- AUTO_INCREMENT de tabela `time`
 --
 ALTER TABLE `time`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT de tabela `time_jogador`
@@ -308,7 +331,7 @@ ALTER TABLE `time_jogador`
 -- AUTO_INCREMENT de tabela `usuario`
 --
 ALTER TABLE `usuario`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=52;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=72;
 
 --
 -- Restrições para tabelas despejadas

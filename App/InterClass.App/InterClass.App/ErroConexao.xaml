@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="InterClass.App.ErroConexao"
+             BackgroundColor="{StaticResource Background}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid Padding="24"
+          RowDefinitions="*,Auto,*">
+
+        <VerticalStackLayout Grid.Row="1"
+                             Spacing="20"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             MaximumWidthRequest="360">
+
+            <Frame BackgroundColor="#FEE2E2"
+                   BorderColor="#FECACA"
+                   CornerRadius="60"
+                   HeightRequest="110"
+                   WidthRequest="110"
+                   Padding="20"
+                   HasShadow="False"
+                   HorizontalOptions="Center">
+
+                <Image Source="logo.png"
+                       Aspect="AspectFit"
+                       HeightRequest="55"
+                       WidthRequest="55"/>
+            </Frame>
+
+            <Label Text="Sem conexão com o servidor"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource TextPrimary}"
+                   HorizontalTextAlignment="Center"/>
+
+                   <Label Text="Verifique sua conexão com a internet e tente novamente."
+                   FontSize="14"
+                   TextColor="{StaticResource TextSecondary}"
+                   HorizontalTextAlignment="Center"
+                   LineHeight="1.4"/>
+
+            <Frame IsVisible="{Binding IsMensagemVisible}"
+                   BackgroundColor="{Binding MessageBackgroundColor}"
+                   BorderColor="{Binding MessageColor}"
+                   CornerRadius="10"
+                   Padding="14"
+                   HasShadow="False">
+
+                <Label Text="{Binding Mensagem}"
+                       TextColor="{Binding MessageColor}"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center"/>
+            </Frame>
+
+            <ActivityIndicator IsRunning="{Binding IsVerificando}"
+                               IsVisible="{Binding IsVerificando}"
+                               Color="{StaticResource Primary}"
+                               HorizontalOptions="Center"/>
+
+            <Label Text="{Binding StatusConexao}"
+                   FontSize="12"
+                   TextColor="{StaticResource TextSecondary}"
+                   HorizontalTextAlignment="Center"/>
+
+            <Button Text="Tentar novamente"
+                    BackgroundColor="{StaticResource Primary}"
+                    TextColor="{StaticResource White}"
+                    FontAttributes="Bold"
+                    HeightRequest="48"
+                    CornerRadius="10"
+                    Clicked="Atualizar_Clicked"
+                    IsEnabled="{Binding BotaoHabilitado}"/>
+
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

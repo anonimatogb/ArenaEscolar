@@ -313,26 +313,20 @@ body {
     font-size: 14px;
 }
 
-/* RESPONSIVIDADE */
 @media (max-width: 900px) {
-
     .painel-acesso {
-        width: 35%;
+        width: 40%;
         padding: 30px 20px;
     }
 
     .conteudo {
-        width: 65%;
+        width: 60%;
         padding: 30px 20px;
-    }
-
-    .painel-acesso h1 {
-        font-size: 25px;
     }
 }
 
-@media (max-width: 650px) {
-
+/* Smartphones padrão e compactos (até 768px) */
+@media (max-width: 768px) {
     .pagina {
         flex-direction: column;
     }
@@ -344,15 +338,16 @@ body {
     }
 
     .painel-acesso {
-        padding: 30px 25px;
+        padding: 30px 20px;
     }
 
     .painel-acesso footer {
-        margin-top: 40px;
+        margin-top: 30px;
+        padding-top: 20px;
     }
 
     .conteudo {
-        padding: 30px 20px;
+        padding: 25px 16px;
         overflow-x: auto;
     }
 
@@ -363,10 +358,143 @@ body {
     .conteudo form {
         align-items: stretch;
         flex-direction: column;
+        gap: 12px;
     }
 
     .conteudo input,
     .conteudo button {
         width: 100%;
     }
+
+    .mensagem {
+        margin-top: 30px;
+    }
 }
+
+/* Celulares compactos (até 480px - ex: iPhone SE, Moto G básico) */
+@media (max-width: 480px) {
+    .painel-acesso {
+        padding: 24px 16px;
+    }
+
+    .img {
+        width: 140px;
+        margin-bottom: 25px;
+    }
+
+    .boas-vindas {
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .acesso a {
+        padding: 14px;
+        font-size: 13px;
+    }
+
+    .conteudo {
+        padding: 20px 12px;
+    }
+
+    .conteudo h2 {
+        font-size: 20px;
+        margin-top: 25px;
+    }
+
+    .placar-confronto {
+        gap: 6px;
+    }
+
+    .pontos-confronto {
+        font-size: 18px;
+    }
+}
+
+/* Celulares ultra-compactos (até 360px) */
+@media (max-width: 360px) {
+    .painel-acesso {
+        padding: 20px 12px;
+    }
+
+    .conteudo {
+        padding: 16px 10px;
+    }
+
+    .acesso a {
+        padding: 12px;
+        font-size: 12px;
+    }
+}
+@media (max-width: 768px) {
+            .pagina {
+                flex-direction: column !important;
+            }
+
+            .painel-acesso,
+            .conteudo {
+                width: 100% !important;
+                min-height: auto !important;
+                padding: 24px 16px !important;
+            }
+
+            .conteudo form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .conteudo form input,
+            .conteudo form button {
+                width: 100%;
+            }
+
+            .placar-confronto {
+                flex-wrap: nowrap;
+                gap: 6px;
+            }
+
+            .time-confronto {
+                max-width: 90px;
+                font-size: 13px;
+            }
+
+            .pontos-confronto {
+                font-size: 18px !important;
+            }
+    .conteudo table {
+        min-width: 500px; /* Mantém o tamanho para a tabela de jogos que tem placar */
+    }
+
+    .conteudo table.tabela-ranking {
+        min-width: 100%; /* Faz a tabela de ranking caber exata na tela do celular */
+        table-layout: fixed; /* Distribui o espaço das colunas sem estourar */
+    }
+
+    .conteudo table.tabela-ranking th,
+    .conteudo table.tabela-ranking td {
+        padding: 12px 6px;
+        word-wrap: break-word;
+    }
+    .tabela-ranking th:nth-child(1),
+.tabela-ranking td:nth-child(1) {
+    width: 25%; /* Posição */
+}
+
+.tabela-ranking th:nth-child(2),
+.tabela-ranking td:nth-child(2) {
+    width: 50%; /* Sala */
+}
+
+.tabela-ranking th:nth-child(3),
+.tabela-ranking td:nth-child(3) {
+    width: 25%; /* Pontos */
+}
+        }
+
+        @media (max-width: 480px) {
+            .qr-popup {
+                width: 200px;
+                left: 0;
+                transform: none;
+            }
+            
+        }

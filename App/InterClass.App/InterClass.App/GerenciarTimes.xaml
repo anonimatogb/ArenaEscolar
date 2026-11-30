@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="InterClass.App.GerenciarTimes"
+             BackgroundColor="{StaticResource Background}"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="24">
+
+            <VerticalStackLayout Grid.Row="0"
+                       Padding="16,12,16,10"
+                       Spacing="16">
+
+
+                <Grid ColumnDefinitions="44,*,44"
+HeightRequest="48">
+
+                    <!-- Logo -->
+                    <Image Source="logo.png"
+     Grid.Column="2"
+     WidthRequest="68"
+     HeightRequest="68"
+     Aspect="AspectFit"
+     HorizontalOptions="End"
+     VerticalOptions="Center"/>
+
+                    <Label Grid.Column="1"
+ Text="GERENCIAR TIMES"
+ FontSize="18"
+ FontAttributes="Bold"
+ TextColor="{StaticResource Secondary}"
+ VerticalOptions="Center"
+ HorizontalTextAlignment="Center"/>
+
+                    <!-- Voltar -->
+                    <Button Grid.Column="0"
+      ImageSource="seta.png"
+      HorizontalOptions="Start"
+      HeightRequest="32"
+      WidthRequest="38"
+      BackgroundColor="Transparent"
+      Padding="2"
+      Clicked="Botao_Voltar"/>
+
+                </Grid>
+
+
+
+
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="8">
+
+                <Label Text="{Binding NomeSala}"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource Primary}"/>
+
+                <Label Text="Crie equipes e organize os jogadores das modalidades da sua sala."
+                       FontSize="13"
+                       TextColor="{StaticResource TextSecondary}"/>
+            </VerticalStackLayout>
+
+            <!-- MENSAGEM -->
+            <Frame IsVisible="{Binding IsErrorMessageVisible}"
+                   BackgroundColor="{Binding MessageBackgroundColor}"
+                   BorderColor="{Binding MessageColor}"
+                   CornerRadius="10"
+                   Padding="14"
+                   HasShadow="False">
+
+                <Label Text="{Binding ErrorMessage}"
+                       TextColor="{Binding MessageColor}"
+                       FontSize="13"
+                       FontAttributes="Bold"/>
+            </Frame>
+
+            <!-- CRIAR TIME -->
+            <Frame BackgroundColor="{StaticResource CardBackground}"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource BorderColor}"
+                   Padding="20">
+
+                <VerticalStackLayout Spacing="18">
+
+                    <Label Text="Criar novo time"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}"/>
+
+                    <Label Text="Escolha uma modalidade disponível para sua sala."
+                           FontSize="12"
+                           TextColor="{StaticResource TextSecondary}"/>
+
+                    <Picker x:Name="ModalidadePicker"
+                            Title="Selecione uma modalidade"
+                            ItemsSource="{Binding ModalidadesDisponiveis}"
+                            ItemDisplayBinding="{Binding Descricao}"
+                            BackgroundColor="{StaticResource Background}"
+                            TextColor="{StaticResource TextPrimary}"
+                            HeightRequest="70"
+        MinimumHeightRequest="50"/>
+
+                    <Button Text="Criar time"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="{StaticResource White}"
+                            FontAttributes="Bold"
+                            HeightRequest="48"
+                            CornerRadius="10"
+                            Clicked="CriarTime_Clicked"/>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ADICIONAR JOGADOR -->
+            <Frame BackgroundColor="{StaticResource CardBackground}"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource BorderColor}"
+                   Padding="20">
+
+                <VerticalStackLayout Spacing="18">
+
+                    <Label Text="Adicionar jogador"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}"/>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Time"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"/>
+
+                        <Picker x:Name="TimePicker"
+                                Title="Selecione um time"
+                                ItemsSource="{Binding Times}"
+                                ItemDisplayBinding="{Binding NomeModalidade}"
+                                SelectedIndexChanged="TimePicker_SelectedIndexChanged"
+                                BackgroundColor="{StaticResource Background}"
+                                TextColor="{StaticResource TextPrimary}"
+                                HeightRequest="70"
+        MinimumHeightRequest="50"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Aluno"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"/>
+
+                        <Picker x:Name="AlunoPicker"
+                                Title="Selecione um aluno"
+                                ItemsSource="{Binding AlunosDisponiveis}"
+                                ItemDisplayBinding="{Binding Nome}"
+                                BackgroundColor="{StaticResource Background}"
+                                TextColor="{StaticResource TextPrimary}"
+                                HeightRequest="70"
+        MinimumHeightRequest="50"/>
+                    </VerticalStackLayout>
+
+                    <Button Text="Adicionar ao time"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="{StaticResource White}"
+                            FontAttributes="Bold"
+                            HeightRequest="48"
+                            CornerRadius="10"
+                            Clicked="AdicionarJogador_Clicked"/>
+
+                    <Label x:Name="InformacaoTimeLabel"
+                           FontSize="12"
+                           TextColor="{StaticResource TextSecondary}"/>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- TIMES DA SALA -->
+            <Frame BackgroundColor="{StaticResource CardBackground}"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource BorderColor}"
+                   Padding="18">
+
+                <VerticalStackLayout Spacing="18">
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Times da sala"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"/>
+
+                        <Label Text="{Binding QuantidadeTimes}"
+                               Grid.Column="1"
+                               FontSize="12"
+                               TextColor="{StaticResource TextSecondary}"
+                               VerticalOptions="Center"/>
+                    </Grid>
+
+                    <CollectionView ItemsSource="{Binding Times}"
+                                    SelectionMode="None">
+
+                        <CollectionView.EmptyView>
+                            <Label Text="Sua sala ainda não possui times."
+                                   FontSize="13"
+                                   TextColor="{StaticResource TextSecondary}"
+                                   HorizontalTextAlignment="Center"
+                                   Padding="20"/>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+
+                                <Frame BackgroundColor="{StaticResource Background}"
+                                       BorderColor="{StaticResource BorderColor}"
+                                       CornerRadius="12"
+                                       Padding="16"
+                                       Margin="0,6">
+
+                                    <VerticalStackLayout Spacing="14">
+
+                                        <VerticalStackLayout Spacing="6">
+
+                                            <Label Text="{Binding NomeModalidade}"
+                                                   FontSize="16"
+                                                   FontAttributes="Bold"
+                                                   TextColor="{StaticResource TextPrimary}"/>
+
+                                            <Label Text="{Binding Genero}"
+                                                   FontSize="12"
+                                                   TextColor="{StaticResource TextSecondary}"/>
+
+                                            <Label Text="{Binding TextoJogadores}"
+                                                   FontSize="13"
+                                                   FontAttributes="Bold"
+                                                   TextColor="{StaticResource Primary}"/>
+
+                                            <Label Text="{Binding TextoVagas}"
+                                                   FontSize="12"
+                                                   TextColor="{StaticResource TextSecondary}"/>
+
+                                        </VerticalStackLayout>
+
+                                        <BoxView HeightRequest="1"
+                                                 Color="{StaticResource BorderColor}"/>
+
+                                        <Label Text="Jogadores"
+                                               FontSize="14"
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource TextPrimary}"/>
+
+                                        <VerticalStackLayout
+                                            BindableLayout.ItemsSource="{Binding Jogadores}"
+                                            Spacing="10">
+
+                                            <BindableLayout.ItemTemplate>
+                                                <DataTemplate>
+
+                                                    <Grid ColumnDefinitions="*,Auto"
+                                                          ColumnSpacing="8">
+
+                                                        <VerticalStackLayout Spacing="3">
+                                                            <Label Text="{Binding Nome}"
+                                                                   FontSize="13"
+                                                                   FontAttributes="Bold"
+                                                                   TextColor="{StaticResource TextPrimary}"/>
+
+                                                            <Label Text="{Binding Rm, StringFormat='RM: {0}'}"
+                                                                   FontSize="11"
+                                                                   TextColor="{StaticResource TextSecondary}"/>
+                                                        </VerticalStackLayout>
+
+                                                        <Button Grid.Column="1"
+                                                                Text="Retirar"
+                                                                FontSize="11"
+                                                                HeightRequest="34"
+                                                                Padding="10,0"
+                                                                CornerRadius="8"
+                                                                BackgroundColor="#FEE2E2"
+                                                                TextColor="#B91C1C"
+                                                                CommandParameter="{Binding .}"
+                                                                Clicked="RemoverJogador_Clicked"/>
+
+                                                    </Grid>
+
+                                                </DataTemplate>
+                                            </BindableLayout.ItemTemplate>
+
+                                        </VerticalStackLayout>
+
+                                        <Label Text="Nenhum jogador neste time."
+                                               FontSize="12"
+                                               TextColor="{StaticResource TextSecondary}"
+                                               IsVisible="{Binding Jogadores.Count, Converter={StaticResource ZeroToBoolConverter}}"/>
+
+                                    </VerticalStackLayout>
+                                </Frame>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

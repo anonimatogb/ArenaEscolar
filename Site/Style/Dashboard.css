@@ -180,6 +180,38 @@
     margin-bottom: 8px;
 }
 
+#jogos .dashboard-game-actions {
+    display: flex !important;
+    flex-flow: row wrap !important;
+    align-items: center;
+    gap: 10px;
+}
+
+#jogos .dashboard-game-actions > form {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+#jogos .dashboard-game-actions button {
+    margin-top: 0 !important;
+}
+
+#jogos .dashboard-danger-button {
+    background: #c2410c !important;
+    border-color: #c2410c !important;
+}
+
+#jogos .dashboard-danger-button:hover {
+    background: #9a3412 !important;
+}
+
 .dashboard-score-form {
     display: flex;
     flex-wrap: wrap;
@@ -250,4 +282,552 @@
     .dashboard-card-wide {
         grid-column: auto;
     }
+
 }
+
+/* BARRA DE PESQUISA DOS JOGOS */
+
+.jogos-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.jogos-toolbar input {
+    flex: 1;
+    min-width: 220px;
+    padding: 13px 16px;
+    border: 1px solid #d5d5d5;
+    border-radius: 9px;
+    font-size: 14px;
+    background: #fff;      /* Fundo branco */
+    color: #252525 !important; /* Texto escuro e visível */
+    transition: 0.2s;
+}
+
+.jogos-toolbar input::placeholder {
+    color: #888; /* Cor cinzenta para o texto de placeholder */
+}
+
+.jogos-toolbar input:focus {
+    border-color: #e32620;
+}
+
+#contadorJogos {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* LISTA DE JOGOS */
+
+.jogos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 16px; /* Aumentado para dar respiro entre um jogo e outro */
+    margin-top: 20px;
+    margin-bottom: 30px; /* Garante espaço antes da paginação */
+}
+
+.jogo-accordion {
+    display: block;
+    border: 1px solid #383838;
+    border-radius: 12px;
+    background: #202020;
+    overflow: hidden;
+}
+
+.jogo-resumo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 20px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.jogo-resumo::-webkit-details-marker {
+    display: none;
+}
+
+.jogo-resumo:hover {
+    background: #292929;
+}
+
+.jogo-confronto {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.jogo-confronto strong {
+    color: #fff;
+    font-size: 16px;
+}
+
+.jogo-vs {
+    color: #e32620;
+    margin: 0 7px;
+}
+
+.jogo-modalidade {
+    color: #ccc;
+    font-size: 13px;
+}
+
+.jogo-informacoes {
+    color: #999;
+    font-size: 12px;
+}
+
+.jogo-resumo-direita {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.jogo-status {
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.status-agendado {
+    background: #353535;
+    color: #ddd;
+}
+
+.status-finalizado {
+    background: #173c27;
+    color: #75d99a;
+}
+
+.jogo-expandir {
+    color: #aaa;
+    font-size: 12px;
+}
+
+.jogo-accordion[open] .jogo-expandir {
+    color: #e32620;
+}
+
+.jogo-conteudo {
+    padding: 18px 20px;
+    border-top: 1px solid #383838;
+}
+
+.jogo-conteudo p {
+    margin: 0 0 10px;
+    color: #ccc;
+    font-size: 14px;
+}
+
+.jogo-conteudo p strong {
+    color: #fff;
+}
+
+.jogo-placar-final {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 250px;
+    margin: 18px 0;
+    padding: 12px;
+    border-radius: 8px;
+    background: #292929;
+}
+
+.jogo-placar-final strong {
+    color: #ccc;
+    font-size: 13px;
+}
+
+.jogo-placar-final span {
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+#nenhumJogoEncontrado {
+    color: #aaa;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    .jogo-resumo {
+        padding: 14px;
+        align-items: flex-start;
+    }
+
+    .jogo-resumo-direita {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+    }
+
+    .jogo-confronto strong {
+        font-size: 14px;
+    }
+
+    .jogo-informacoes {
+        line-height: 1.5;
+    }
+}
+
+
+/* PAGINAÇÃO DOS JOGOS */
+
+.paginacao-jogos {
+  display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 40px 0 24px; /* Aumentou a margem superior para descolar da listagem */
+    padding: 15px 0;
+}
+
+.pagina-botao {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid #383838;
+    border-radius: 8px;
+    background: #202020;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.pagina-botao:hover:not(:disabled) {
+    border-color: #e32620;
+    color: #e32620;
+}
+
+.pagina-botao.pagina-ativa {
+    background: #e32620;
+    border-color: #e32620;
+    color: #fff;
+    font-weight: bold;
+}
+
+.pagina-botao:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   LISTAGEM DE JOGOS
+========================================= */
+
+.jogos-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.jogos-toolbar input {
+    flex: 1;
+    min-width: 220px;
+    padding: 13px 16px;
+    border: 1px solid #d5d5d5;
+    border-radius: 9px;
+    font-size: 14px;
+    background: #fff;
+    transition: 0.2s;
+}
+
+.jogos-toolbar input:focus {
+    outline: none;
+    border-color: #f28c1b;
+    box-shadow: 0 0 0 3px rgba(242, 140, 27, 0.12);
+}
+
+#contadorJogos {
+    color: #777;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Espaçamento entre os jogos */
+
+.jogos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+/* Cartão de cada jogo */
+
+.jogo-accordion {
+    display: block;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.jogo-accordion:hover {
+    border-color: #f0b36e;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* Cabeçalho do jogo */
+
+.jogo-resumo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 19px 22px;
+    cursor: pointer;
+    list-style: none;
+    min-height: 75px;
+}
+
+.jogo-resumo::-webkit-details-marker {
+    display: none;
+}
+
+.jogo-resumo::marker {
+    content: "";
+}
+
+.jogo-resumo:hover {
+    background: #fafafa;
+}
+
+.jogo-confronto {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.jogo-confronto strong {
+    color: #252525;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.jogo-vs {
+    color: #f28c1b;
+    margin: 0 9px;
+    font-weight: bold;
+}
+
+.jogo-modalidade {
+    color: #666;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.jogo-informacoes {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* Status do jogo */
+
+.jogo-resumo-direita {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.jogo-status {
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-agendado {
+    background: #fff2df;
+    color: #c47716;
+}
+
+.status-finalizado {
+    background: #e5f5e9;
+    color: #278447;
+}
+
+/* Conteúdo expandido */
+
+.jogo-conteudo {
+    padding: 22px 25px;
+    border-top: 1px solid #ededed;
+    background: #fcfcfc;
+}
+
+.jogo-conteudo p {
+    margin: 0 0 15px;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.jogo-conteudo p strong {
+    color: #252525;
+    margin-right: 4px;
+}
+
+.jogo-placar-final {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 280px;
+    margin: 22px 0;
+    padding: 16px 18px;
+    border: 1px solid #ededed;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.jogo-placar-final strong {
+    color: #555;
+    font-size: 13px;
+}
+
+.jogo-placar-final span {
+    color: #252525;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+/* Botões de ação */
+
+.dashboard-game-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.dashboard-game-actions button {
+    padding: 10px 16px;
+    border-radius: 7px;
+}
+
+/* =========================================
+   PAGINAÇÃO
+========================================= */
+
+.paginacao-jogos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 32px 0 24px;
+    padding: 15px 0;
+}
+
+.pagina-botao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #dedede;
+    border-radius: 8px;
+    background: #fff;
+    color: #444;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pagina-botao:hover:not(:disabled) {
+    border-color: #f28c1b;
+    background: #fff7ed;
+    color: #d9790c;
+}
+
+.pagina-botao.pagina-ativa {
+    background: #f28c1b;
+    border-color: #f28c1b;
+    color: #fff;
+    box-shadow: 0 2px 5px rgba(242, 140, 27, 0.2);
+}
+
+.pagina-botao:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Mensagem de pesquisa sem resultados */
+
+#nenhumJogoEncontrado {
+    margin: 25px 0;
+    padding: 22px;
+    border: 1px dashed #ddd;
+    border-radius: 9px;
+    color: #777;
+    text-align: center;
+    background: #fafafa;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .jogos-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .jogos-toolbar input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .jogo-resumo {
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .jogo-confronto strong {
+        font-size: 14px;
+    }
+
+    .jogo-resumo-direita {
+        align-items: flex-end;
+    }
+
+    .jogo-conteudo {
+        padding: 18px;
+    }
+
+    .paginacao-jogos {
+        gap: 7px;
+        margin-top: 24px;
+    }
+
+    .pagina-botao {
+        min-width: 36px;
+        height: 36px;
+        padding: 0 9px;
+    }
+}
+
