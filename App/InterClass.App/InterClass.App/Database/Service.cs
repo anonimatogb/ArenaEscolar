@@ -211,26 +211,22 @@ namespace InterClass.App.Database
                    resultado != DBNull.Value &&
                    !string.IsNullOrWhiteSpace(resultado.ToString());
         }
-        public string Cargo(int rm)
+        public string Cargo(int idUsuario)
         {
-            using var connection = new MySqlConnection(_connectionString);
-            connection.Open();
 
-            using var cmd = new MySqlCommand(
-                "SELECT tipo FROM usuario WHERE rm = @rm",
-                connection);
 
-            cmd.Parameters.AddWithValue("@rm", rm);
+                string sql = "SELECT tipo FROM usuario WHERE id = @idUsuario";
 
-            var resultado = cmd.ExecuteScalar();
+                using (MySqlCommand comando = new MySqlCommand(sql, conexao))
+                {
+                    comando.Parameters.AddWithValue("@idUsuario", idUsuario);
 
-            if (resultado != null)
-            {
-                return resultado.ToString();
+                    var resultado = comando.ExecuteScalar();
+
+                    return resultado?.ToString() ?? "";
+                }
             }
-
-            return "";
-        }
+        
 
         public string NomeUsuario(int id)
         {
