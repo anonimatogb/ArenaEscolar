@@ -1,9 +1,9 @@
 <?php
 
-$host = '127.0.0.1';
-$dbname = 'interclass';
-$username = 'root'; // Altere se o seu usuário do banco for diferente
-$password = '';     // Adicione a senha se houver configurado no seu servidor
+$host = 'sql306.byethost32.com';
+$dbname = 'b32_43552819_interclass';
+$username = 'b32_43552819'; // Altere se o seu usuário do banco for diferente
+$password = 'Sesi@5839';     // Adicione a senha se houver configurado no seu servidor
 
 try {
     // Criação da conexão PDO com charset utf8mb4 para evitar problemas de acentuação

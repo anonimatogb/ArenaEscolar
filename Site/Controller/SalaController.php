@@ -12,6 +12,22 @@ class SalaController {
     public function listarSalas() {
         return $this->salaModel->listarSalas();
     }
+
+
+
+    public function listarIntegrantesPorSala()
+{
+    return $this->salaModel->listarIntegrantesPorSala();
+}
+
+public function deletar($sala) {
+    return $this->salaModel->deletar($sala);
+}
+
+public function cadastrarsala($nome){
+    return $this->salaModel->cadastrarsala($nome);
+}
+
 }
 
 ?>
