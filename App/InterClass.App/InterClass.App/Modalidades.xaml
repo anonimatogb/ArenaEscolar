@@ -25,7 +25,7 @@ HeightRequest="48">
      VerticalOptions="Center"/>
 
             <Label Grid.Column="1"
- Text="MODALIDADE"
+ Text="MODALIDADES"
  FontSize="18"
  FontAttributes="Bold"
  TextColor="{StaticResource Secondary}"
@@ -46,9 +46,19 @@ HeightRequest="48">
     </VerticalStackLayout>
     <!-- CONTEÚDO -->
         <ScrollView Grid.Row="1">
+        
 
             <VerticalStackLayout Padding="20"
                                  Spacing="18">
+                <Button Text="Gerenciar times da sala"
+IsVisible="{Binding IsRepresentante}"
+BackgroundColor="{StaticResource Primary}"
+TextColor="{StaticResource White}"
+FontAttributes="Bold"
+Clicked="IrGerenciarTimes"
+HeightRequest="42"
+FontSize="13"
+CornerRadius="8"/>
 
 
                 <CollectionView ItemsSource="{Binding ModalidadesLista}"

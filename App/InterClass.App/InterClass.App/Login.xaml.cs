@@ -110,29 +110,41 @@ namespace InterClass.App
             CorAluno = "#64748B";
             CorRepresentante = "#F97316";
         }
+
         private async void Botao_Login(object sender, EventArgs e)
         {
-            if (string.IsNullOrWhiteSpace(RM_Entry.Text) || !int.TryParse(RM_Entry.Text, out int rm))
+            if (string.IsNullOrWhiteSpace(RM_Entry.Text) ||
+                !int.TryParse(RM_Entry.Text, out int rm))
             {
                 ErrorMessage = "RM inválido.";
                 IsErrorMessageVisible = true;
                 return;
             }
 
-            var senha = Senha_Entry.Text;
+            string senha = Senha_Entry.Text ?? "";
+
             try
             {
                 var service = new Database.Service();
-                string cargo = service.Cargo(rm);
+
+                int idUser = service.IdUsuario(rm);
+                if (idUser == 0)
+                {
+                    ErrorMessage = "RM ou senha incorreto.";
+                    IsErrorMessageVisible = true;
+                    return;
+                }
+
+                string cargo = service.Cargo(idUser);
+
+                // LOGIN DO REPRESENTANTE
                 if (IsRepresentante && cargo == "representante")
                 {
-                    bool representanteValido = service.VerificarUsuarioeSenha(rm, senha);
-                    if (representanteValido)
+                    if (service.VerificarUsuarioeSenha(rm, senha))
                     {
-                        var idUser = service.IdUsuario(rm);
                         Login.idUsuario = idUser;
-                        string nome = service.NomeUsuario(idUser);
-                        Login.nomeUsuario = nome;
+                        Login.nomeUsuario = service.NomeUsuario(idUser);
+                        IsErrorMessageVisible = false;
                         await Shell.Current.GoToAsync("///MainPage");
                     }
                     else
@@ -141,15 +153,20 @@ namespace InterClass.App
                         IsErrorMessageVisible = true;
                     }
                 }
-                else if(!IsRepresentante && service.Senha(rm) == null && cargo == "aluno")
+                // LOGIN DO ALUNO
+                else if (!IsRepresentante && cargo == "aluno")
                 {
-                    bool usuarioValido = service.VerificarUsuario(rm);
-                    if (usuarioValido)
+                    bool senhaCadastrada = service.Senha(rm);
+
+                    bool alunoValido = senhaCadastrada
+                        ? service.VerificarUsuarioeSenha(rm, senha)
+                        : service.VerificarUsuario(rm);
+
+                    if (alunoValido)
                     {
-                        var idUser = service.IdUsuario(rm);
                         Login.idUsuario = idUser;
-                        string nome = service.NomeUsuario(idUser);
-                        Login.nomeUsuario = nome;
+                        Login.nomeUsuario = service.NomeUsuario(idUser);
+                        IsErrorMessageVisible = false;
                         await Shell.Current.GoToAsync("///MainPage");
                     }
                     else
@@ -157,7 +174,6 @@ namespace InterClass.App
                         ErrorMessage = "RM ou senha incorreto.";
                         IsErrorMessageVisible = true;
                     }
-
                 }
                 else
                 {
@@ -165,12 +181,13 @@ namespace InterClass.App
                     IsErrorMessageVisible = true;
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                ErrorMessage = "Falha na conexão";
+                ErrorMessage = "Falha na conexão.";
                 IsErrorMessageVisible = true;
             }
         }
+
         public static string GetNomeUsuario()
         {
             return nomeUsuario;

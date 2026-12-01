@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="InterClass.App.EditarAlunos"
+             BackgroundColor="{StaticResource Background}"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="24">
+
+            <VerticalStackLayout Grid.Row="0"
+                       Padding="16,12,16,10"
+                       Spacing="16">
+
+
+                <Grid ColumnDefinitions="44,*,44"
+HeightRequest="48">
+
+                    <!-- Logo -->
+                    <Image Source="logo.png"
+     Grid.Column="2"
+     WidthRequest="68"
+     HeightRequest="68"
+     Aspect="AspectFit"
+     HorizontalOptions="End"
+     VerticalOptions="Center"/>
+
+                    <Label Grid.Column="1"
+ Text="EDITAR ALUNOS"
+ FontSize="18"
+ FontAttributes="Bold"
+ TextColor="{StaticResource Secondary}"
+ VerticalOptions="Center"
+ HorizontalTextAlignment="Center"/>
+
+                    <!-- Voltar -->
+                    <Button Grid.Column="0"
+      ImageSource="seta.png"
+      HorizontalOptions="Start"
+      HeightRequest="32"
+      WidthRequest="38"
+      BackgroundColor="Transparent"
+      Padding="2"
+      Clicked="Botao_Voltar"/>
+
+                </Grid>
+
+                <!-- CABEÇALHO -->
+            <VerticalStackLayout Spacing="4">
+              
+                <Label Text="{Binding NomeSala}"
+                       FontSize="13"
+                       TextColor="{StaticResource TextSecondary}"/>
+
+                <Label Text="Gerencie os alunos da sua sala."
+                       FontSize="12"
+                       TextColor="{StaticResource TextSecondary}"/>
+            </VerticalStackLayout>
+         </VerticalStackLayout>
+
+            <!-- FORMULÁRIO -->
+            <Frame BackgroundColor="{StaticResource CardBackground}"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource BorderColor}"
+                   Padding="20">
+
+                <VerticalStackLayout Spacing="18">
+
+                    <Label x:Name="TituloFormulario"
+                           Text="Cadastrar aluno"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}"/>
+
+                    <!-- NOME -->
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label Text="Nome completo"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"/>
+
+                        <Entry x:Name="NomeEntry"
+                               Placeholder="Digite o nome do aluno"
+                               BackgroundColor="{StaticResource Background}"
+                               TextColor="{StaticResource TextPrimary}"
+                               HeightRequest="48"/>
+
+                    </VerticalStackLayout>
+
+                    <!-- RM -->
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label Text="RM"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"/>
+
+                        <Entry x:Name="RmEntry"
+                               Placeholder="Digite o RM"
+                               Keyboard="Numeric"
+                               MaxLength="10"
+                               BackgroundColor="{StaticResource Background}"
+                               TextColor="{StaticResource TextPrimary}"
+                               HeightRequest="48"/>
+
+                        <Label Text="O RM deve possuir pelo menos 4 números."
+                               FontSize="11"
+                               TextColor="{StaticResource TextSecondary}"/>
+
+                    </VerticalStackLayout>
+
+
+
+                    <!-- GÊNERO -->
+                    <VerticalStackLayout x:Name="GeneroContainer"
+                                         Spacing="8">
+
+                        <Label Text="Gênero"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"/>
+
+                        <Picker x:Name="GeneroPicker"
+                                Title="Selecione o gênero"
+                                BackgroundColor="{StaticResource Background}"
+                                TextColor="{StaticResource TextPrimary}"
+                                HeightRequest="48">
+
+                            <Picker.Items>
+                                <x:String>Masculino</x:String>
+                                <x:String>Feminino</x:String>
+                            </Picker.Items>
+
+                        </Picker>
+
+                    </VerticalStackLayout>
+
+                    <!-- TIME OPCIONAL -->
+                    <VerticalStackLayout x:Name="TimeContainer"
+                                         Spacing="8">
+
+                        <Label Text="Vincular a um time (opcional)"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"/>
+
+                        <Picker x:Name="TimePicker"
+                                Title="Nenhum time selecionado"
+                                BackgroundColor="{StaticResource Background}"
+                                TextColor="{StaticResource TextPrimary}"
+                                HeightRequest="48"/>
+
+                        <Label Text="São exibidos somente os times da sua sala. O gênero deve ser compatível com a modalidade."
+                               FontSize="11"
+                               TextColor="{StaticResource TextSecondary}"/>
+
+                    </VerticalStackLayout>
+
+                    <!-- BOTÃO SALVAR -->
+                    <Button x:Name="SalvarButton"
+                            Text="Cadastrar aluno"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="{StaticResource White}"
+                            FontAttributes="Bold"
+                            CornerRadius="10"
+                            HeightRequest="48"
+                            Margin="0,8,0,0"
+                            Clicked="SalvarAluno_Clicked"/>
+
+                    <!-- CANCELAR EDIÇÃO -->
+                    <Button x:Name="CancelarButton"
+                            Text="Cancelar edição"
+                            BackgroundColor="{StaticResource Background}"
+                            TextColor="{StaticResource TextSecondary}"
+                            CornerRadius="10"
+                            HeightRequest="44"
+                            IsVisible="False"
+                            Clicked="CancelarEdicao_Clicked"/>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- LISTA DE ALUNOS -->
+            <Frame BackgroundColor="{StaticResource CardBackground}"
+                   CornerRadius="16"
+                   HasShadow="False"
+                   BorderColor="{StaticResource BorderColor}"
+                   Padding="18">
+
+                <VerticalStackLayout Spacing="18">
+
+                    <!-- TÍTULO DA LISTA -->
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <Label Text="Alunos da sala"
+                               FontSize="19"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource TextPrimary}"/>
+
+                        <Label x:Name="QuantidadeLabel"
+                               Grid.Column="1"
+                               FontSize="12"
+                               TextColor="{StaticResource TextSecondary}"
+                               VerticalOptions="Center"/>
+
+                    </Grid>
+
+                    <!-- LISTA -->
+                    <CollectionView x:Name="AlunosCollection"
+                                   ItemsSource="{Binding Alunos}"
+                                   SelectionMode="None">
+
+                        <CollectionView.EmptyView>
+                            <VerticalStackLayout Padding="20"
+                                                Spacing="8">
+
+                                <Label Text="Nenhum aluno cadastrado."
+                                       FontSize="14"
+                                       TextColor="{StaticResource TextSecondary}"
+                                       HorizontalTextAlignment="Center"/>
+
+                            </VerticalStackLayout>
+                        </CollectionView.EmptyView>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+
+                                <Frame BackgroundColor="{StaticResource Background}"
+                                       BorderColor="{StaticResource BorderColor}"
+                                       CornerRadius="12"
+                                       Padding="16"
+                                       Margin="0,6">
+
+                                    <VerticalStackLayout Spacing="14">
+
+                                        <!-- INFORMAÇÕES -->
+                                        <VerticalStackLayout Spacing="6">
+
+                                            <Label Text="{Binding Nome}"
+                                                   FontSize="15"
+                                                   FontAttributes="Bold"
+                                                   TextColor="{StaticResource TextPrimary}"/>
+
+                                            <Label Text="{Binding Rm, StringFormat='RM: {0}'}"
+                                                   FontSize="12"
+                                                   TextColor="{StaticResource TextSecondary}"/>
+
+                                            <Label Text="{Binding Genero}"
+                                                   FontSize="12"
+                                                   TextColor="{StaticResource TextSecondary}"/>
+
+                                            <Label Text="{Binding Times, StringFormat='Time: {0}'}"
+                                                   FontSize="12"
+                                                   TextColor="{StaticResource TextSecondary}"/>
+
+                                        </VerticalStackLayout>
+
+                                        <!-- BOTÕES -->
+                                        <Grid ColumnDefinitions="*,*"
+                                              ColumnSpacing="12">
+
+                                            <Button Text="Editar"
+                                                    BackgroundColor="{StaticResource Primary}"
+                                                    TextColor="{StaticResource White}"
+                                                    FontSize="13"
+                                                    HeightRequest="42"
+                                                    CornerRadius="9"
+                                                    CommandParameter="{Binding .}"
+                                                    Clicked="Editar_Clicked"/>
+
+                                            <Button Grid.Column="1"
+                                                    Text="Excluir"
+                                                    BackgroundColor="#FEE2E2"
+                                                    TextColor="#B91C1C"
+                                                    FontSize="13"
+                                                    HeightRequest="42"
+                                                    CornerRadius="9"
+                                                    CommandParameter="{Binding .}"
+                                                    Clicked="Excluir_Clicked"/>
+
+                                        </Grid>
+
+                                    </VerticalStackLayout>
+                                </Frame>
+
+                            </DataTemplate>
+                            
+                        </CollectionView.ItemTemplate>
+                        
+                    </CollectionView>
+
+                </VerticalStackLayout>
+            </Frame>
+            <Button Text="Gerenciar times da sala"
+BackgroundColor="{StaticResource Primary}"
+TextColor="{StaticResource White}"
+FontAttributes="Bold"
+Clicked="IrGerenciarTimes"
+HeightRequest="42"
+FontSize="13"
+CornerRadius="8"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

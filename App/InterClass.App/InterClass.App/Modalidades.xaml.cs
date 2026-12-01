@@ -8,8 +8,18 @@ namespace InterClass.App;
 
 public partial class Modalidades : ContentPage
 {
-    
 
+    private bool _isRepresentante;
+
+    public bool IsRepresentante
+    {
+        get => _isRepresentante;
+        set
+        {
+            _isRepresentante = value;
+            OnPropertyChanged();
+        }
+    }
     public Modalidades()
     {
         InitializeComponent();
@@ -19,6 +29,15 @@ public partial class Modalidades : ContentPage
     protected override void OnAppearing()
     {
         base.OnAppearing();
+        var service = new Database.Service();
+
+        string cargo = service.Cargo(Login.idUsuario);
+
+        IsRepresentante = string.Equals(
+            cargo?.Trim(),
+            "representante",
+            StringComparison.OrdinalIgnoreCase
+        );
         CarregarModalidades();
     }
 
@@ -39,5 +58,9 @@ public partial class Modalidades : ContentPage
     private async void Botao_Voltar(object sender, EventArgs e)
     {
         await Shell.Current.GoToAsync("..");
+    }
+    private async void IrGerenciarTimes(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(GerenciarTimes));
     }
 }
