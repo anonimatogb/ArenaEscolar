@@ -3,6 +3,7 @@ require_once __DIR__ . '/../Model/ModalidadeM.php';
 
 class ModalidadeController {
 
+
    public function cadastrar()
 {
     $mensagem = "";

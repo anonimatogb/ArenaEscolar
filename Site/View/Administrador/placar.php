@@ -131,6 +131,10 @@ $placarB = $jogo === null ? 0 : (int) ($jogo['gols_pts_b'] ?? 0);
     <title>Placar ao vivo | Arena Escolar</title>
     <link rel="stylesheet" href="../../Style/common.css">
     <link rel="stylesheet" href="../../Style/LiveScore.css">
+        <link rel="apple-touch-icon" sizes="180x180" href="../../../CSS/img/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../CSS/img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../../CSS/img/favicon-16x16.png">
+    <link rel="manifest" href="../../../CSS/img/site.webmanifest">
 </head>
 
 <body class="live-score-page">
@@ -272,70 +276,8 @@ $placarB = $jogo === null ? 0 : (int) ($jogo['gols_pts_b'] ?? 0);
                     }
                 });
             });
-            const finalizarButton = document.querySelector('button[data-operacao="finalizar"]');
-
-            finalizarButton.addEventListener('click', async () => {
-
-                if (requestPending) {
-                    return;
-                }
-
-                const confirmar = confirm(
-                    'Tem certeza que deseja finalizar este jogo? Os pontos serão adicionados à classificação das salas.'
-                );
-
-                if (!confirmar) {
-                    return;
-                }
-
-                requestPending = true;
-                setControlsDisabled(true);
-                finalizarButton.disabled = true;
-
-                message.textContent = 'Finalizando jogo...';
-                message.classList.remove('error');
-
-                try {
-
-                    const response = await fetch('placar.php', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content
-                        },
-                        body: JSON.stringify({
-                            acao: 'finalizar',
-                            id_jogo: Number(scoreboard.dataset.idJogo)
-                        })
-                    });
-
-                    const result = await response.json();
-
-                    if (!response.ok || !result.success) {
-                        throw new Error(result.message || 'Não foi possível finalizar o jogo.');
-                    }
-
-                    message.textContent = result.message;
-
-                    finalizarButton.textContent = 'Jogo Finalizado';
-
-                    // Impede novas alterações no placar
-                    controls.forEach((button) => {
-                        button.disabled = true;
-                    });
-
-                } catch (error) {
-
-                    message.textContent = error.message || 'Falha ao finalizar o jogo.';
-                    message.classList.add('error');
-
-                    finalizarButton.disabled = false;
-                    setControlsDisabled(false);
-
-                } finally {
-                    requestPending = false;
-                }
-            });
+           
+            
         </script>
     <?php endif; ?>
 </body>

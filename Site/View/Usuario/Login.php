@@ -64,6 +64,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
     <link rel="stylesheet" href="../../Style/common.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../../CSS/img/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../CSS/img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../../CSS/img/favicon-16x16.png">
+    <link rel="manifest" href="../../../CSS/img/site.webmanifest">
 
 </head>
 
@@ -114,7 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
        
     </form>
     
-    <a href="../Administrador/login.php">SOU PROFESSOR</a>
+    <a href="../Administrador/Login.php">SOU PROFESSOR</a>
         <a href="../../../index.php">VOLTAR A PÁGINA INICIAL</a>
 
     <?php if ($erro !== ''): ?>
